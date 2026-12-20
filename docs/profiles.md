@@ -24,6 +24,10 @@ Profiles control weights and limits such as vocal collision, beat alignment, ove
 
 In `profile` mode, profile limits also shape candidate generation: `max_b_cue_sec`, `max_tail_trim_sec`, and preferred overlap ranges affect which transition candidates are searched, not just how already-found candidates are re-ranked.
 
+* **Overlap search grid:** Candidate generation evaluates discrete lengths from `OVERLAP_LENGTHS = [2.0, 3.0, 4.0, 6.0, 8.0, 10.0, 12.0]` seconds filtered to `[preferred_overlap_min_sec, preferred_overlap_max_sec]` (so profiles with `preferred_overlap_max_sec` above `12.0` such as `lounge`, `jazz`, `heart`, and `cinematic` still search up to `12.0s`; if a custom profile range excludes all standard overlaps, WeaveShift logs a warning and falls back to the full grid).
+* **Built-in `smooth` mode:** Even when `--transition-mode smooth` is selected instead of `profile`, the `smooth` candidate scorer is backed directly by `weaveshift/configs/smooth.toml`.
+* For the exact two-tier scoring formula (`score_candidate` + `profile_candidate_score`), see [Architecture, System Internals & Development](architecture.md#43-candidate-search--two-tier-scoring-scoringpy-profilespy).
+
 ## Usage examples
 
 ```bash

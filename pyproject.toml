@@ -55,9 +55,9 @@ typeCheckingMode = "basic"
 reportMissingTypeStubs = false
 
 [project.urls]
-Homepage = "https://github.com/sherwinlu/weaveshift"
-Repository = "https://github.com/sherwinlu/weaveshift"
-Issues = "https://github.com/sherwinlu/weaveshift/issues"
+Homepage = "https://github.com/songfilm-ai/weaveshift"
+Repository = "https://github.com/songfilm-ai/weaveshift"
+Issues = "https://github.com/songfilm-ai/weaveshift/issues"
 
 [project.scripts]
 weaveshift-two-tracks = "weaveshift.two_tracks:main"

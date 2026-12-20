@@ -97,7 +97,7 @@ Install system tools:
 
 ```bash
 sudo apt update
-sudo apt install -y python3 python3-venv python3-pip ffmpeg git
+sudo apt install -y python3 python3-venv python3-pip ffmpeg libsndfile1 git
 ```
 
 Create a virtual environment and install WeaveShift:
@@ -121,7 +121,7 @@ python -m pytest
 ### Linux / Fedora
 
 ```bash
-sudo dnf install -y python3 python3-pip ffmpeg git
+sudo dnf install -y python3 python3-pip ffmpeg libsndfile git
 cd weaveshift
 python3 -m venv .venv
 source .venv/bin/activate
@@ -168,11 +168,12 @@ Demucs CLI fallback caches generated vocals under `.weaveshift_demucs_cache/`. T
 
 ## Lightweight test-only install
 
-For CI or quick code checks:
+For CI or quick code checks (`pytest` enforces `--cov-fail-under=70` via `pyproject.toml`, and `basedpyright` checks `weaveshift/`):
 
 ```bash
 python -m pip install -e ".[dev]"
 python -m pytest
+basedpyright
 ```
 
 ## Editable install & CLI entry points

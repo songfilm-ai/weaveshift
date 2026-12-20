@@ -6,7 +6,8 @@ Security fixes are applied to the latest release on the default branch.
 
 | Version | Supported |
 | ------- | --------- |
-| 1.0.x   | Yes       |
+| 1.1.x   | Yes       |
+| < 1.1   | No        |
 
 ## Reporting a vulnerability
 
@@ -29,3 +30,5 @@ WeaveShift is a local CLI audio tool. Reports are in scope when they describe:
 - Dependency or supply-chain issues that affect installed WeaveShift users
 
 General audio quality, scoring heuristics, and DJ workflow preferences are not security issues.
+
+For a detailed breakdown of implemented security controls (path containment, manifest allowlisting, FFmpeg `-protocol_whitelist file`, CSV/chapter injection protection, and atomic file writes), see [Security Architecture & Threat Mitigations](docs/architecture.md#6-security-architecture--threat-mitigations).
