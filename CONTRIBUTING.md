@@ -28,6 +28,10 @@ python -m pytest
 basedpyright
 ```
 
+* `pytest` runs offline with procedurally generated synthetic audio (`tests/audio_helpers.py`) and enforces `--cov=weaveshift --cov-fail-under=70` (configured in `pyproject.toml`). No GPU, Demucs weights, or copyrighted audio are required.
+* `basedpyright` checks `weaveshift/` in `basic` mode targeting Python `3.11`.
+* See [Architecture, System Internals & Development](docs/architecture.md) for the module map, test layout, security boundaries, and recipes for adding profiles, transition modes, or exporters.
+
 ## Pull requests
 
 1. Open an issue or comment on an existing one before large changes.

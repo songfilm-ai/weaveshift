@@ -129,16 +129,18 @@ Manual override fields:
 | Field              | Meaning                                                                                                         |
 | ------------------ | --------------------------------------------------------------------------------------------------------------- |
 | `index`            | 1-based transition number in the setlist                                                                        |
-| `mode`             | Optional; defaults to `manual` (starting from `recommended`). Supplying any manual parameter key below also works with a named candidate mode (e.g. `quick_cut`) to tune that candidate |
+| `mode`             | Optional (aliases: `candidate`, `transition_mode`); defaults to `manual` (starting from `recommended`). Supplying any manual parameter key below also works with a named candidate mode (e.g. `quick_cut`) to tune that candidate |
+| `name`             | Optional display label recorded in the report for this manual override (defaults to `mode` or `"manual"`)       |
 | `a_fade_start_sec` | Source time in Track A where the outgoing fade starts                                                           |
 | `a_cut_sec`        | Source time in Track A where Track A is fully cut                                                               |
 | `b_cue_sec`        | Source time in Track B where the incoming track begins                                                          |
 | `overlap_sec`      | Length of the crossfade/overlap in seconds                                                                      |
-| `b_gain_db`        | Gain applied to Track B during the transition                                                                   |
-| `soft_duck_db`     | Optional (manual overrides only) dip in dB (≤ 0) applied to the ducked track; bare `soft_duck_db` targets `a`   |
+| `b_gain_db`        | Gain applied to Track B during the transition (`-24.0` to `+24.0` dB)                                           |
+| `trim_a_tail_sec`  | Optional reported tail-trim value (defaults to `max(0.0, track_a.duration_sec - a_cut_sec)`)                    |
+| `soft_duck_db`     | Optional (manual overrides only) dip in dB (`-60.0` to `0.0` dB) applied to the ducked track; bare `soft_duck_db` targets `a` |
 | `soft_duck_target` | Optional `a`, `b`, or `none`: which track is ducked (`a` or `b` requires a negative `soft_duck_db`)             |
 
-Validation keeps manual overrides inside the source material: all values must be finite numbers, `a_fade_start_sec` and `b_cue_sec` must be `>= 0`, `a_cut_sec` must be greater than `a_fade_start_sec` and within Track A, `b_cue_sec` must be within Track B, and `overlap_sec` must be `> 0`. WeaveShift rejects the manifest with a clear error rather than rendering from the wrong part of a track.
+Validation keeps manual overrides inside the source material: all values must be finite non-boolean numbers, `a_fade_start_sec` and `b_cue_sec` must be `>= 0`, `a_cut_sec` must be greater than `a_fade_start_sec` and `<= track_a.duration_sec + 0.05`, `b_cue_sec` must be `< track_b.duration_sec`, `overlap_sec` must be `> 0` with `b_cue_sec + overlap_sec <= track_b.duration_sec + 0.05`, `b_gain_db` must be between `-24.0` and `+24.0` dB, and `soft_duck_db` must be between `-60.0` and `0.0` dB. WeaveShift rejects the manifest with a clear error rather than rendering from the wrong part of a track.
 
 Manual overrides are especially helpful when a long crossfade causes a perceptual "switch forward, then switch back" effect. In that case, forcing a shorter overlap and a deeper Track B cue can sound cleaner than the technically highest-scoring candidate.
 
@@ -180,7 +182,7 @@ Handoff fields:
 | `b_entry_gain_db`      | Gain applied to Track B entry                                 |
 | `b_fade_in_sec`        | Track B fade-in duration; may continue after Track A is gone  |
 
-Validation keeps handoffs short and intentional: `takeover_overlap_sec` must be `0.05`–`1.0` seconds, `b_fade_in_sec` must be `0.1`–`4.0` seconds and at least `takeover_overlap_sec`, and `b_entry_gain_db` must be between `-6.0` and `+3.0` dB. `soft_duck_db` and `soft_duck_target` are not supported in `handoff` overrides (use a `manual` override for soft ducking). As with manual overrides, all values must be finite, `a_fade_start_sec` and `b_cue_sec` must be `>= 0`, and timing must fall within the source tracks.
+Validation keeps handoffs short and intentional: `takeover_overlap_sec` must be `0.05`–`1.0` seconds, `b_fade_in_sec` must be `0.1`–`4.0` seconds and at least `takeover_overlap_sec`, `b_cue_sec + b_fade_in_sec` must be `<= track_b.duration_sec + 0.05`, and `b_entry_gain_db` must be between `-6.0` and `+3.0` dB. `soft_duck_db` and `soft_duck_target` are not supported in `handoff` overrides (use a `manual` override for soft ducking). As with manual overrides, all values must be finite non-boolean numbers, `a_fade_start_sec` and `b_cue_sec` must be `>= 0`, and timing must fall within the source tracks.
 
 ## Running with overrides
 

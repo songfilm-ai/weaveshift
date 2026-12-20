@@ -34,7 +34,28 @@ recommended, vocal_safe, beat_aligned, quick_cut, smooth, profile, vocal_ducked,
 
 Pass `--export-chapters` to also write chapter and tracklist sidecars beside the output mix (`.chapters.txt` for YouTube, `.ffmetadata` for FFmpeg chapter embedding, `.cue` for DJ/media players, and `.tracklist.json` for downstream tools such as `mvdirector`).
 
-Both `weaveshift-setlist` and `weaveshift-two-tracks` automatically run streaming post-render **Broadcast Audio QA** (ITU-R BS.1770-4 integrated LUFS, 4x-oversampled True Peak in dBTP, and transition splice-click diagnostics) and record the results under `broadcast_qa` in the JSON report, warning on `stderr` if True Peak exceeds `-0.5 dBTP` or splice clicks are detected.
+Both `weaveshift-setlist` and `weaveshift-two-tracks` automatically run streaming post-render **Broadcast Audio QA** (ITU-R BS.1770-4 integrated LUFS, 4x-oversampled True Peak in dBTP, and transition splice-click diagnostics) and record the results under `broadcast_qa` in the JSON report, warning on `stderr` if True Peak exceeds `-0.5 dBTP` or splice clicks are detected. See [Broadcast QA, Chapters & Video Cues](qa-and-chapters.md) for output formats, thresholds, and snippet windows, and [Using WeaveShift as a Library](library.md#4-json-report--sidecar-schemas) for the JSON report schemas.
+
+### Shared planning & CLI flags
+
+Both `weaveshift-setlist` and `weaveshift-two-tracks` accept these planning flags:
+
+| Flag | Default | Meaning |
+| --- | --- | --- |
+| `-o`, `--output` | `weaveshift_setlist.wav` / `weaveshift_transition.wav` | Output `.wav` or `.mp3` path (two-track appends `_<candidate>` to the stem) |
+| `--profile` | `edm` | Built-in TOML scoring profile (used only in `profile` mode) |
+| `--scoring-config` | `None` | Custom TOML profile path; overrides `--profile` (CLI-only) |
+| `--vocal-method` | `heuristic` (setlist) / `auto` (two-track) | `auto`, `heuristic`, `demucs`, or `none` |
+| `--no-mps` | `false` | Disable Apple Silicon MPS acceleration for Demucs |
+| `--search-a-sec` | `35.0` | Seconds of Track A's outro to analyze (auto-widened if profile needs more) |
+| `--search-b-sec` | `35.0` | Seconds of Track B's intro to analyze (auto-widened if profile needs more) |
+| `--max-trim-a-sec` | `8.0` | Maximum seconds allowed to trim from Track A's tail |
+| `--b-cue-max-sec` | `10.0` | Latest allowed cue point in Track B's intro |
+| `--make-snippets` | `false` | Export short audition snippets around each transition |
+
+Additional `weaveshift-setlist`-only flags: `--transition-mode` (default `recommended`), `--natural-pause-sec` (default `1.0`, `0`–`300`s), `--export-chapters`, `--apply-manifest-settings`, and `--allow-outside-manifest-dir`.
+
+Additional `weaveshift-two-tracks`-only flags: `--mode` / `--transition-mode` (default `all`), `--a-bpm`, `--b-bpm`, `--a-key`, and `--b-key`.
 
 ## Two-track transition usage
 
@@ -72,7 +93,7 @@ python -m weaveshift.cues examples/setlist_example.json \
   --out output/weaveshift_cues.csv
 ```
 
-Additional options: `--audio-root DIR` (extra allowed search directory for manifest audio paths), `--allow-outside-manifest-dir` (lift path containment), and `--skip-missing` (skip missing or unreadable tracks instead of failing; path containment errors are still rejected).
+Additional options: `--audio-root DIR` (extra allowed search directory for manifest audio paths), `--allow-outside-manifest-dir` (lift path containment), and `--skip-missing` (skip missing or unreadable tracks instead of failing; path containment errors are still rejected). See [Broadcast QA, Chapters & Video Cues](qa-and-chapters.md#4-video-cue-sheets-weaveshift-cues) for CSV columns, column aliases, and cue detection heuristics.
 
 ## Setlist manifest format
 
@@ -100,7 +121,7 @@ Each `path` may point to a WAV or MP3 file. Mixed formats are fine when decode p
 }
 ```
 
-Plain text setlists (one audio file path per line, `#` comments ignored) are also accepted. Relative paths are resolved relative to the manifest file, and `~` paths are expanded before path containment is checked (see below).
+Bare JSON arrays of track objects or path strings, `"file"` as an alias for `"path"`, and plain text setlists (one audio file path per line, `#` comments ignored) are also accepted. Setlists must contain at least two tracks. Relative paths are resolved relative to the manifest file, and `~` paths are expanded before path containment is checked (see below).
 
 Other manifest `settings` keys apply only when you pass `--apply-manifest-settings`, and only keys on the supported allowlist are copied (see [Per-Transition Overrides & Manifest Settings](overrides.md#applying-other-manifest-settings)); unsupported keys are ignored with a warning. Without the flag, CLI arguments control those defaults, while **`transition_overrides` still apply**.
 
