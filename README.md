@@ -1,4 +1,4 @@
-![tests](https://github.com/sherwinlu/weaveshift/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/songfilm-ai/weaveshift/actions/workflows/tests.yml/badge.svg)
 
 # WeaveShift
 
@@ -39,7 +39,7 @@ flowchart LR
 Requires Python 3.11+ and `ffmpeg` on `PATH` (see [Installation](docs/installation.md) for OS-specific steps and optional Demucs setup, or [Docker Usage](docs/docker.md) to run in a container without installing Python or FFmpeg locally).
 
 ```bash
-git clone https://github.com/sherwinlu/weaveshift.git
+git clone https://github.com/songfilm-ai/weaveshift.git
 cd weaveshift
 
 python -m venv .venv

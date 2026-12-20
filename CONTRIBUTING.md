@@ -5,7 +5,7 @@ Thank you for your interest in WeaveShift.
 ## Development setup
 
 ```bash
-git clone https://github.com/sherwinlu/weaveshift.git
+git clone https://github.com/songfilm-ai/weaveshift.git
 cd weaveshift
 python3 -m venv .venv
 source .venv/bin/activate

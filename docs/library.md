@@ -111,7 +111,7 @@ written_files, yt_warnings = export_chapters(
 
 ```python
 from pathlib import Path
-from weaveshift.cues import CueResult, add_final_time, analyze_track, write_results
+from weaveshift.cues import CueResult, analyze_track, write_results
 
 audio_file = Path("masters/01.wav")
 duration_sec, bpm_detected, cues, confidence, notes = analyze_track(audio_file, bpm_hint=124.0)
